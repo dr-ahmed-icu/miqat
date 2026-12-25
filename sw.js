@@ -1,5 +1,5 @@
 /* ميقات — service worker: full offline shell + Quran text, safe across updates. */
-const VERSION = 'miqat-v1.0.6';
+const VERSION = 'miqat-v1.1.0';
 const SHELL = [
   './',
   'index.html',
@@ -13,6 +13,7 @@ const SHELL = [
   'assets/views-qibla.js?v=1.0.6',
   'assets/views-misc.js?v=1.0.6',
   'assets/views-quran.js?v=1.0.6',
+  'assets/bridge.js?v=1.1.0',
   'assets/boot.js?v=1.0.6',
   'data/hijri.js',
   'data/quran.json',

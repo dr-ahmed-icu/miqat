@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ميقات</string>
+    <string name="channel_name">الأذان</string>
+    <string name="channel_desc">إشعار وقت كل صلاة</string>
+</resources>

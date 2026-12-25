@@ -210,7 +210,7 @@
       '</div>' +
       '<div class="card">' +
       '<div class="card-title">إشعارات الأذان</div>' +
-      '<div class="card-sub">الإشعار بيوصل وقت الأذان لو التطبيق مفتوح أو في الخلفية قريب. أندرويد بيوقف مؤقتات التطبيق لو قافله خالص.</div>' +
+      '<div class="card-sub">' + (window.MIQAT_NATIVE ? 'الإشعار بيوصل في وقته حتى لو التطبيق مقفول، وبيرجع بعد إعادة تشغيل الموبايل.' : 'الإشعار بيوصل وقت الأذان لو التطبيق مفتوح أو في الخلفية قريب. أندرويد بيوقف مؤقتات التطبيق لو قافله خالص.') + '</div>' +
       '<label class="row" style="border:0;padding-inline:0">' +
       '<div class="row-main"><div class="row-name">تشغيل الإشعارات</div><div class="row-note">' + (A.state.notify ? 'مفعّلة' : 'مقفولة') + '</div></div>' +
       '<span class="switch"><input type="checkbox" id="notify-master"' + (A.state.notify ? ' checked' : '') + '><span class="track"><span class="knob"></span></span></span>' +
