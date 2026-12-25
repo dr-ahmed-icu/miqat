@@ -16,7 +16,7 @@ import androidx.core.app.NotificationManagerCompat;
 
 public class Notifier {
 
-    public static final String CHANNEL = "adhan_v1";
+    public static final String CHANNEL = "adhan_v2";
 
     public static void ensureChannel(Context c) {
         if (Build.VERSION.SDK_INT < 26) return;
