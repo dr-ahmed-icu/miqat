@@ -45,7 +45,7 @@
     s.push('<stop offset=".72" stop-color="#ffd7a0"/>');
     s.push('<stop offset="1" stop-color="#ff9e6a" stop-opacity=".35"/>');
     s.push('</linearGradient>');
-    s.push('<radialGradient id="halo"><stop offset="0" stop-color="var(--sun-glow)"/><stop offset="1" stop-color="var(--sun-glow)" stop-opacity="0"/></radialGradient>');
+    s.push('<radialGradient id="halo"><stop offset="0"/><stop offset="1"/></radialGradient>');
     s.push('</defs>');
 
     /* horizon glow */

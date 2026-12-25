@@ -110,7 +110,9 @@ body {
 .arc-path { stroke: var(--text); stroke-opacity: .22; }
 .arc-day { stroke: url(#dayGrad); stroke-linecap: round; }
 .now-line { stroke: var(--text); stroke-opacity: .45; stroke-width: 1; stroke-dasharray: 2 5; }
-.sun-halo { fill: var(--sun-glow); }
+.sun-halo { fill: url(#halo); }
+#halo stop:first-child { stop-color: var(--sun-glow); }
+#halo stop:last-child { stop-color: var(--sun-glow); stop-opacity: 0; }
 .sun-core { fill: var(--sun); }
 .horizon { stroke: var(--text); stroke-opacity: .16; stroke-width: 1; }
 
