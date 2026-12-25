@@ -82,7 +82,7 @@
     s.push('<line class="now-line" x1="' + np.x.toFixed(1) + '" y1="' + np.y.toFixed(1) + '" x2="' + np.x.toFixed(1) + '" y2="' + ARC.cy + '"/>');
     if (sun.alt > -1) {
       var rr = 8 + Math.max(0, Math.min(1, sun.alt / 45)) * 3;
-      s.push('<circle class="sun-halo" cx="' + np.x.toFixed(1) + '" cy="' + np.y.toFixed(1) + '" r="' + (rr * 4.2).toFixed(1) + '"/>');
+      s.push('<circle class="sun-halo" cx="' + np.x.toFixed(1) + '" cy="' + np.y.toFixed(1) + '" r="' + (rr * 3.1).toFixed(1) + '"/>');
       s.push('<circle class="sun-core" cx="' + np.x.toFixed(1) + '" cy="' + np.y.toFixed(1) + '" r="' + rr.toFixed(1) + '"/>');
     } else {
       s.push('<circle class="sun-halo" cx="' + np.x.toFixed(1) + '" cy="' + np.y.toFixed(1) + '" r="26"/>');
