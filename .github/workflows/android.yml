@@ -21,12 +21,14 @@ jobs:
       - name: Point at the preinstalled Android SDK
         run: |
           SDK=/usr/local/lib/android/sdk
-          ls "$SDK" || true
+          ls "$SDK"
           echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
           echo "$SDK/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
           echo "$SDK/platform-tools" >> "$GITHUB_PATH"
-          (yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1) || true
+          echo "$SDK/build-tools/34.0.0" >> "$GITHUB_PATH"
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+          "$SDK/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-34" "build-tools;34.0.0" > /dev/null 2>&1 || true
 
       - name: Install Gradle
         run: |
@@ -45,8 +47,17 @@ jobs:
         run: |
           {
             echo '### build result: ${{ steps.build.outcome }}'
+            echo '**first lines**'
             echo '```'
-            tail -n 120 build.log 2>/dev/null || echo 'no log'
+            head -n 25 build.log 2>/dev/null || echo 'no log'
+            echo '```'
+            echo '**what went wrong**'
+            echo '```'
+            grep -A 14 -m 1 'What went wrong' build.log 2>/dev/null || echo 'no error block'
+            echo '```'
+            echo '**errors**'
+            echo '```'
+            grep -E '^> |^error:|error: |FAILURE:' build.log 2>/dev/null | head -n 25 || true
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
