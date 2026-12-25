@@ -193,6 +193,7 @@
         '<p><b>صوت الأذان:</b> تسجيل بصوت Aaqib Azeez من Wikimedia Commons، رخصة CC0 1.0 — ملك عام، يجوز توزيعه داخل التطبيق.</p>' +
         '<p><b>الخط:</b> Amiri وReem Kufi (رخصة OFL).</p>' +
         '<p>التطبيق بيشتغل بالكامل أوفلاين بعد أول فتحة. مفيش تحليلات ولا تتبع ولا إرسال بيانات.</p>' +
+        '<p><a href="privacy.html" style="color:inherit;text-decoration:underline">سياسة الخصوصية</a></p>' +
         '</div>');
     });
     var deferred = window.__installPrompt;

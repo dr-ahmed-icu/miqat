@@ -37,24 +37,24 @@ jobs:
           echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
           echo "$SDK/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
           echo "$SDK/platform-tools" >> "$GITHUB_PATH"
-          echo "$SDK/build-tools/34.0.0" >> "$GITHUB_PATH"
+          echo "$SDK/build-tools/36.0.0" >> "$GITHUB_PATH"
           yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
-          "$SDK/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-34" "build-tools;34.0.0" > /dev/null 2>&1 || true
+          "$SDK/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-36" "build-tools;36.0.0" > /dev/null 2>&1 || true
 
       - name: Install Gradle
         run: |
-          curl -sSL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.7-bin.zip
+          curl -sSL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.13-bin.zip
           unzip -q /tmp/gradle.zip -d /opt
-          echo "/opt/gradle-8.7/bin" >> "$GITHUB_PATH"
+          echo "/opt/gradle-8.13/bin" >> "$GITHUB_PATH"
 
-      - name: Build signed release APK
+      - name: Build signed release APK and Play bundle
         id: build
         continue-on-error: true
         working-directory: android
         env:
           KEYSTORE_PASS: ${{ secrets.MIQAT_KEYSTORE_PASS }}
           KEYSTORE_ALIAS: miqat
-        run: gradle assembleRelease --no-daemon --stacktrace > ../build.log 2>&1
+        run: gradle assembleRelease bundleRelease --no-daemon --stacktrace > ../build.log 2>&1
 
       - name: Build summary
         if: always()
@@ -71,9 +71,24 @@ jobs:
         if: always()
         run: |
           ls -la android/app/build/outputs/apk/release/ || true
+          ls -la android/app/build/outputs/bundle/release/ || true
           APK=$(ls android/app/build/outputs/apk/release/*.apk 2>/dev/null | head -1)
           if [ -n "$APK" ]; then
-            "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --print-certs "$APK" || exit 1
+            "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs "$APK" || exit 1
+          fi
+
+      - name: Check the app bundle is really signed
+        if: always()
+        run: |
+          AAB=$(ls android/app/build/outputs/bundle/release/*.aab 2>/dev/null | head -1)
+          if [ -n "$AAB" ]; then
+            echo "bundle: $AAB ($(stat -c%s "$AAB") bytes)"
+            unzip -l "$AAB" | tail -3
+            jarsigner -verify "$AAB" | tail -2
+            jarsigner -verify "$AAB" | grep -q 'jar verified' || { echo "the bundle is not signed"; exit 1; }
+            "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging "$AAB" 2>/dev/null | grep -E 'package:|targetSdkVersion' || true
+          else
+            echo "no bundle was produced"
           fi
 
       - uses: actions/upload-artifact@v4
@@ -83,12 +98,23 @@ jobs:
           path: android/app/build/outputs/apk/release/*.apk
           if-no-files-found: warn
 
-      - name: Publish the APK as a release asset
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: miqat-aab
+          path: android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: warn
+
+      - name: Publish the APK and the Play bundle as release assets
         if: success()
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.2
-          name: ميقات 1.1
+          name: ميقات 1.2
           body: |
             نسخة أندرويد: الإشعار بيشتغل والتطبيق مقفول، وبيرجع بعد إعادة التشغيل.
-          files: android/app/build/outputs/apk/release/*.apk
+
+            ملف `.aab` هو اللي بيترفع على جوجل بلاي. ملف `.apk` للتركيب المباشر على الموبايل.
+          files: |
+            android/app/build/outputs/apk/release/*.apk
+            android/app/build/outputs/bundle/release/*.aab

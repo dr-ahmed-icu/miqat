@@ -2,13 +2,13 @@ plugins { id 'com.android.application' }
 
 android {
     namespace 'com.drahmed.miqat'
-    compileSdk 34
+    compileSdk 36
 
     defaultConfig {
         applicationId 'com.drahmed.miqat'
         minSdk 24
-        targetSdk 34
-        versionCode 3
+        targetSdk 36
+        versionCode 4
         versionName '1.2'
     }
 
