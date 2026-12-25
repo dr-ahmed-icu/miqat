@@ -68,7 +68,8 @@
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js').catch(function () { });
+      /* versioned so a stale CDN copy of sw.js can't pin an old cache */
+      navigator.serviceWorker.register('sw.js?v=' + (window.MIQAT_VERSION || '1')).catch(function () { });
     });
   }
 })();
