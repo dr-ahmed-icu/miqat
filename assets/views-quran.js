@@ -175,6 +175,7 @@
         A.reload();
       });
     });
+    document.body.classList.remove('reader');
     qs.tab = A.state.quranTab || 'surah';
     renderBody();
     A.setChrome(true);
@@ -225,6 +226,7 @@
     page.innerHTML = pageHtml(p);
     box.appendChild(page);
     A.setChrome(false);
+    document.body.classList.add('reader');
     A.views._tick = null;
 
     var startX = 0, startY = 0, moved = false, down = false;
@@ -347,6 +349,7 @@
     if (name !== 'quran') {
       if (A.views._keyCleanup) { A.views._keyCleanup(); A.views._keyCleanup = null; }
       if (qs.mode === 'reader') { qs.mode = 'list'; }
+      document.body.classList.remove('reader');
       A.setChrome(true);
     }
   };

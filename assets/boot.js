@@ -3,6 +3,21 @@
   'use strict';
   var A = window.App;
 
+
+  /* a sky full of stars at night */
+  (function () {
+    var svg = document.getElementById('stars');
+    if (!svg) return;
+    var w = window.innerWidth, h = window.innerHeight, out = '', seed = 20261225;
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    for (var i = 0; i < 90; i++) {
+      var x = rnd() * w, y = rnd() * h * 0.8, r = 0.4 + rnd() * 1.1, o = 0.25 + rnd() * 0.75;
+      out += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r.toFixed(2) + '" opacity="' + o.toFixed(2) + '"/>';
+    }
+    svg.setAttribute('width', w); svg.setAttribute('height', h); svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    svg.innerHTML = out;
+  })();
+
   /* theme first, before anything paints */
   try { A.themeNow(); } catch (e) { }
 

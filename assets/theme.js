@@ -1,63 +1,69 @@
-/* ميقات — sky theme. The palette follows the real sun at the chosen place right now. */
+/* ميقات — sky theme. The palette is the real sky over the chosen place, right now. */
 (function () {
   'use strict';
 
   var P = {
     night: {
-      bg1: '#050a15', bg2: '#0b1426', text: '#e9eefb', muted: '#8b9bb8',
-      line: 'rgba(255,255,255,.10)', surface: 'rgba(255,255,255,.055)', surface2: 'rgba(255,255,255,.09)',
-      accent: '#93b4f2', accent2: '#cddbf9', glow: 'rgba(120,160,240,.20)', dark: true
-    },
-    predawn: {
-      bg1: '#1b2438', bg2: '#3a4a63', text: '#eef3fa', muted: '#b3c0d2',
-      line: 'rgba(255,255,255,.13)', surface: 'rgba(255,255,255,.07)', surface2: 'rgba(255,255,255,.11)',
-      accent: '#f3c99a', accent2: '#ffe3bd', glow: 'rgba(243,201,154,.20)', dark: true
-    },
-    dawn: {
-      bg1: '#4b5b73', bg2: '#8b9db4', text: '#f6f9fd', muted: '#d6dfea',
-      line: 'rgba(255,255,255,.20)', surface: 'rgba(255,255,255,.12)', surface2: 'rgba(255,255,255,.17)',
-      accent: '#ffe0b0', accent2: '#fff2da', glow: 'rgba(255,224,176,.26)', dark: true
-    },
-    sunrise: {
-      bg1: '#d58a5d', bg2: '#f7c79b', text: '#2a1a10', muted: '#6b4a33',
-      line: 'rgba(60,30,10,.14)', surface: 'rgba(255,255,255,.40)', surface2: 'rgba(255,255,255,.55)',
-      accent: '#8f3f12', accent2: '#5d2708', glow: 'rgba(255,190,130,.45)', dark: false
-    },
-    day: {
-      bg1: '#dfeaf4', bg2: '#ffffff', text: '#0f1d2b', muted: '#5a6b7d',
-      line: 'rgba(15,35,60,.10)', surface: 'rgba(255,255,255,.78)', surface2: 'rgba(255,255,255,.95)',
-      accent: '#1f6fb2', accent2: '#0d4d86', glow: 'rgba(120,180,240,.35)', dark: false
-    },
-    sunset: {
-      bg1: '#e08a4a', bg2: '#f9c98f', text: '#2b1a0d', muted: '#6d4728',
-      line: 'rgba(70,35,10,.14)', surface: 'rgba(255,255,255,.38)', surface2: 'rgba(255,255,255,.54)',
-      accent: '#9c3d12', accent2: '#6d2807', glow: 'rgba(255,170,100,.45)', dark: false
-    },
-    dusk: {
-      bg1: '#2a2447', bg2: '#5b4468', text: '#f7eefb', muted: '#c9b9d6',
-      line: 'rgba(255,255,255,.14)', surface: 'rgba(255,255,255,.08)', surface2: 'rgba(255,255,255,.12)',
-      accent: '#ffcf9b', accent2: '#ffe6c7', glow: 'rgba(255,207,155,.22)', dark: true
+      z: '#03060f', m: '#081226', h: '#12203a', glow: 'rgba(90,130,220,.10)',
+      star: 1, sun: '#eaf1ff', sunGlow: 'rgba(200,220,255,.30)',
+      text: '#eaf0fb', muted: '#8ea0bd', line: 'rgba(255,255,255,.11)',
+      surface: 'rgba(255,255,255,.06)', surface2: 'rgba(255,255,255,.10)',
+      accent: '#93b4f2', accent2: '#cfe0ff', dark: true
     },
     twilight: {
-      bg1: '#0d1226', bg2: '#232a48', text: '#eef0fb', muted: '#a5adc9',
-      line: 'rgba(255,255,255,.11)', surface: 'rgba(255,255,255,.06)', surface2: 'rgba(255,255,255,.10)',
-      accent: '#b9a4ea', accent2: '#d8ccf6', glow: 'rgba(150,130,220,.20)', dark: true
+      z: '#070c22', m: '#1a1f42', h: '#3b3358', glow: 'rgba(255,140,100,.16)',
+      star: .85, sun: '#ffd9c2', sunGlow: 'rgba(255,180,140,.26)',
+      text: '#f0eefb', muted: '#a9a6c6', line: 'rgba(255,255,255,.12)',
+      surface: 'rgba(255,255,255,.06)', surface2: 'rgba(255,255,255,.10)',
+      accent: '#b9a4ea', accent2: '#d9ccf8', dark: true
+    },
+    predawn: {
+      z: '#16203a', m: '#33445f', h: '#7d8ba1', glow: 'rgba(255,190,150,.34)',
+      star: .35, sun: '#ffe3c4', sunGlow: 'rgba(255,205,170,.40)',
+      text: '#f6f9fd', muted: '#c2cede', line: 'rgba(255,255,255,.18)',
+      surface: 'rgba(255,255,255,.10)', surface2: 'rgba(255,255,255,.16)',
+      accent: '#ffd9b0', accent2: '#ffe6c6', dark: true
+    },
+    dawn: {
+      z: '#33506f', m: '#6f8ba9', h: '#d8b79f', glow: 'rgba(255,205,165,.55)',
+      star: 0, sun: '#fff1d8', sunGlow: 'rgba(255,225,190,.55)',
+      text: '#fbfdff', muted: '#dbe5ef', line: 'rgba(255,255,255,.22)',
+      surface: 'rgba(255,255,255,.13)', surface2: 'rgba(255,255,255,.20)',
+      accent: '#ffe0b0', accent2: '#ffe6c6', dark: true
+    },
+    sunrise: {
+      z: '#5f86ae', m: '#b98f76', h: '#ffc98b', glow: 'rgba(255,165,85,.65)',
+      star: 0, sun: '#fff6dd', sunGlow: 'rgba(255,235,200,.75)',
+      text: '#20150c', muted: '#5c4030', line: 'rgba(40,20,8,.14)',
+      surface: 'rgba(255,255,255,.30)', surface2: 'rgba(255,255,255,.46)',
+      accent: '#8a3a10', accent2: '#8a3a10', dark: false
+    },
+    day: {
+      z: '#7cb0dd', m: '#cfe2f0', h: '#f4f8fb', glow: 'rgba(255,255,255,.55)',
+      star: 0, sun: '#fffef5', sunGlow: 'rgba(255,255,245,.75)',
+      text: '#0c1a26', muted: '#54677a', line: 'rgba(12,30,50,.12)',
+      surface: 'rgba(255,255,255,.55)', surface2: 'rgba(255,255,255,.72)',
+      accent: '#145a94', accent2: '#145a94', dark: false
+    },
+    sunset: {
+      z: '#46597f', m: '#a06a55', h: '#ffb06a', glow: 'rgba(255,130,50,.72)',
+      star: 0, sun: '#ffe0b0', sunGlow: 'rgba(255,190,120,.75)',
+      text: '#1e1208', muted: '#5b3a24', line: 'rgba(50,20,5,.15)',
+      surface: 'rgba(255,255,255,.26)', surface2: 'rgba(255,255,255,.40)',
+      accent: '#8e3208', accent2: '#8e3208', dark: false
+    },
+    dusk: {
+      z: '#101433', m: '#2d2145', h: '#6d3f58', glow: 'rgba(255,120,90,.26)',
+      star: .5, sun: '#ffcfa8', sunGlow: 'rgba(255,170,130,.40)',
+      text: '#f8eef7', muted: '#bda9c2', line: 'rgba(255,255,255,.13)',
+      surface: 'rgba(255,255,255,.07)', surface2: 'rgba(255,255,255,.12)',
+      accent: '#ffcf9b', accent2: '#ffd7b0', dark: true
     }
   };
 
-  var STOPS = [
-    { max: -13, key: 'night' },
-    { max: -6, key: 'twilight' },
-    { max: -1.5, key: 'dusk' },
-    { max: 3, key: 'dawn' },
-    { max: 9, key: 'sunrise' },
-    { max: 32, key: 'day' },
-    { max: 90, key: 'day' }
-  ];
-
   function pick(alt, rising) {
     if (alt >= 32) return 'day';
-    if (alt >= 9) return rising ? 'dawn' : 'sunset';           /* bright but low sun */
+    if (alt >= 9) return rising ? 'dawn' : 'sunset';
     if (alt >= 3) return rising ? 'sunrise' : 'sunset';
     if (alt >= -1.5) return rising ? 'dawn' : 'sunset';
     if (alt >= -6) return rising ? 'predawn' : 'dusk';
@@ -65,22 +71,26 @@
     return 'night';
   }
 
-  function apply(theme, phase) {
+  function apply(t, phase) {
     var r = document.documentElement;
-    r.style.setProperty('--bg1', theme.bg1);
-    r.style.setProperty('--bg2', theme.bg2);
-    r.style.setProperty('--text', theme.text);
-    r.style.setProperty('--muted', theme.muted);
-    r.style.setProperty('--line', theme.line);
-    r.style.setProperty('--surface', theme.surface);
-    r.style.setProperty('--surface2', theme.surface2);
-    r.style.setProperty('--accent', theme.accent);
-    r.style.setProperty('--accent2', theme.accent2);
-    r.style.setProperty('--glow', theme.glow);
-    r.setAttribute('data-tone', theme.dark ? 'dark' : 'light');
+    r.style.setProperty('--sky-z', t.z);
+    r.style.setProperty('--sky-m', t.m);
+    r.style.setProperty('--sky-h', t.h);
+    r.style.setProperty('--sky-glow', t.glow);
+    r.style.setProperty('--star-op', String(t.star));
+    r.style.setProperty('--sun', t.sun);
+    r.style.setProperty('--sun-glow', t.sunGlow);
+    r.style.setProperty('--text', t.text);
+    r.style.setProperty('--muted', t.muted);
+    r.style.setProperty('--line', t.line);
+    r.style.setProperty('--surface', t.surface);
+    r.style.setProperty('--surface2', t.surface2);
+    r.style.setProperty('--accent', t.accent);
+    r.style.setProperty('--accent2', t.accent2);
+    r.setAttribute('data-tone', t.dark ? 'dark' : 'light');
     r.setAttribute('data-phase', phase);
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme.bg1);
+    if (meta) meta.setAttribute('content', t.z);
   }
 
   function current(lat, lng) {
