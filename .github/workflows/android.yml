@@ -7,6 +7,9 @@ on:
       - '.github/workflows/android.yml'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -71,3 +74,13 @@ jobs:
           name: miqat-apk
           path: android/app/build/outputs/apk/release/*.apk
           if-no-files-found: warn
+
+      - name: Publish the APK as a release asset
+        if: success()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0
+          name: ميقات 1.0
+          body: |
+            أول نسخة أندرويد من ميقات. الإشعار بيشتغل والتطبيق مقفول، وبيرجع بعد إعادة التشغيل.
+          files: android/app/build/outputs/apk/release/*.apk
