@@ -8,16 +8,17 @@ android {
         applicationId 'com.drahmed.miqat'
         minSdk 24
         targetSdk 34
-        versionCode 1
-        versionName '1.0'
+        versionCode 2
+        versionName '1.1'
     }
 
     signingConfigs {
         release {
-            storeFile file('../keystore.jks')
-            storePassword 'miqat-release-2026'
-            keyAlias 'miqat'
-            keyPassword 'miqat-release-2026'
+            // the signing key never lives in the repo: CI restores it from an Actions secret
+            storeFile file(System.getenv('KEYSTORE_PATH') ?: '../keystore.jks')
+            storePassword System.getenv('KEYSTORE_PASS') ?: ''
+            keyAlias System.getenv('KEYSTORE_ALIAS') ?: 'miqat'
+            keyPassword System.getenv('KEYSTORE_PASS') ?: ''
         }
     }
 

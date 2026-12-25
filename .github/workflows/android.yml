@@ -21,10 +21,18 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Restore the signing key from the repository secret
+        env:
+          KEYSTORE_B64: ${{ secrets.MIQAT_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then echo "missing secret MIQAT_KEYSTORE_B64"; exit 1; fi
+          printf '%s' "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/miqat-release.jks"
+          test -s "$RUNNER_TEMP/miqat-release.jks"
+          echo "KEYSTORE_PATH=$RUNNER_TEMP/miqat-release.jks" >> "$GITHUB_ENV"
+
       - name: Point at the preinstalled Android SDK
         run: |
           SDK=/usr/local/lib/android/sdk
-          ls "$SDK"
           echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
           echo "$SDK/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
@@ -43,6 +51,9 @@ jobs:
         id: build
         continue-on-error: true
         working-directory: android
+        env:
+          KEYSTORE_PASS: ${{ secrets.MIQAT_KEYSTORE_PASS }}
+          KEYSTORE_ALIAS: miqat
         run: gradle assembleRelease --no-daemon --stacktrace > ../build.log 2>&1
 
       - name: Build summary
@@ -50,23 +61,20 @@ jobs:
         run: |
           {
             echo '### build result: ${{ steps.build.outcome }}'
-            echo '**first lines**'
-            echo '```'
-            head -n 25 build.log 2>/dev/null || echo 'no log'
-            echo '```'
             echo '**what went wrong**'
             echo '```'
-            grep -A 14 -m 1 'What went wrong' build.log 2>/dev/null || echo 'no error block'
-            echo '```'
-            echo '**errors**'
-            echo '```'
-            grep -E '^> |^error:|error: |FAILURE:' build.log 2>/dev/null | head -n 25 || true
+            grep -A 12 -m 1 'What went wrong' build.log 2>/dev/null || echo 'no error block'
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Show what came out
+      - name: Check the APK is really signed
         if: always()
-        run: ls -la android/app/build/outputs/apk/release/ || true
+        run: |
+          ls -la android/app/build/outputs/apk/release/ || true
+          APK=$(ls android/app/build/outputs/apk/release/*.apk 2>/dev/null | head -1)
+          if [ -n "$APK" ]; then
+            "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --print-certs "$APK" || exit 1
+          fi
 
       - uses: actions/upload-artifact@v4
         if: always()
@@ -79,8 +87,8 @@ jobs:
         if: success()
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0
-          name: ميقات 1.0
+          tag_name: v1.1
+          name: ميقات 1.1
           body: |
-            أول نسخة أندرويد من ميقات. الإشعار بيشتغل والتطبيق مقفول، وبيرجع بعد إعادة التشغيل.
+            نسخة أندرويد: الإشعار بيشتغل والتطبيق مقفول، وبيرجع بعد إعادة التشغيل.
           files: android/app/build/outputs/apk/release/*.apk
