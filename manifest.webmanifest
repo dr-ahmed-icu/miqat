@@ -1,0 +1,19 @@
+{
+  "name": "ميقات — مواقيت الصلاة والقبلة والمصحف",
+  "short_name": "ميقات",
+  "description": "مواقيت صلاة محسوبة على الجهاز، قبلة، تقويم هجري، ومصحف كامل — تعمل أوفلاين.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1426",
+  "theme_color": "#0b1426",
+  "categories": ["lifestyle", "books"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
