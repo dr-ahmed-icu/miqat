@@ -8,6 +8,11 @@
   window.MIQAT_NATIVE = native;
   if (!native) return;
 
+  /* assets are local in the app: no service worker to go stale */
+  try {
+    if (navigator.serviceWorker) navigator.serviceWorker.register = function () { return Promise.resolve(); };
+  } catch (e) { }
+
   function schedule() {
     var s = A.state;
     var now = Date.now();
