@@ -146,6 +146,13 @@
   };
 
   /* ---------------- settings ---------------- */
+  function wardSub() {
+    if (!window.MiqatWard) return 'ورد القرآن';
+    var s = window.MiqatWard.summary();
+    if (!s.on) return 'مقفولة، ابدأ ورد يومي';
+    return s.done ? 'ختمت المصحف' : 'صفحة ' + s.page + ' · فاضل ' + s.pagesLeft + ' صفحة';
+  }
+
   A.views.settings = function () {
     var box = el('div');
     var m = window.MiqatPrayer.METHODS[A.state.method];
@@ -153,6 +160,7 @@
       '<div class="card flush">' +
       '<div class="item" data-open="city"><div class="item-main"><div class="item-title">المدينة</div><div class="item-sub">' + esc(A.state.city.name) + '</div></div><div class="item-val">تغيير</div></div>' +
       '<div class="item" data-open="method"><div class="item-main"><div class="item-title">طريقة الحساب</div><div class="item-sub">' + esc(m.name) + '</div></div><div class="item-val">تغيير</div></div>' +
+      '<div class="item" data-ward="1"><div class="item-main"><div class="item-title">ختمتي</div><div class="item-sub">' + wardSub() + '</div></div><div class="item-val">›</div></div>' +
       '<div class="item" data-adjust="1"><div class="item-main"><div class="item-title">تعديل التاريخ الهجري</div><div class="item-sub">لو دار الإفتاء أعلنت الشهر يوم مختلف</div></div><div class="item-val">' + (A.state.hijriAdjust > 0 ? '+' : '') + A.state.hijriAdjust + ' يوم</div></div>' +
       '<div class="item" data-notify="1"><div class="item-main"><div class="item-title">إشعارات الأذان</div><div class="item-sub">' + (A.state.notify ? 'مفعّلة' : 'مقفولة') + '</div></div><div class="item-val">' + (A.state.notify ? 'قفل' : 'تشغيل') + '</div></div>' +
       '</div>' +
@@ -163,6 +171,9 @@
 
     box.querySelectorAll('[data-open]').forEach(function (n) {
       n.addEventListener('click', function () { n.dataset.open === 'city' ? citySheet() : methodSheet(); });
+    });
+    box.querySelector('[data-ward]').addEventListener('click', function () {
+      if (window.MiqatWard) window.MiqatWard.sheet();
     });
     box.querySelector('[data-adjust]').addEventListener('click', function () {
       var html = '<h3>تعديل التاريخ الهجري</h3><div class="sub">التقويم على حساب أم القرى — زوّد أو نقّص يوم لو الإعلان المحلي مختلف</div>';
@@ -185,7 +196,7 @@
       A.reload();
     });
     box.querySelector('[data-about]').addEventListener('click', function () {
-      A.openSheet('<h3>عن ميقات</h3><div class="sub">نسخة 1.2</div>' +
+      A.openSheet('<h3>عن ميقات</h3><div class="sub">نسخة ' + (window.MIQAT_VERSION || '1.3.0') + '</div>' +
         '<div class="hint">' +
         '<p><b>المواقيت:</b> حساب فلكي على الجهاز بطريقة الهيئة المصرية العامة للمساحة (زوايا 19.5° و17.5°)، ومقارن بمراجع منشورة. مش من الجدول الرسمي، فممكن تفرق دقيقة أو دقيقتين عن الجامع.</p>' +
         '<p><b>التقويم الهجري:</b> جدول أم القرى.</p>' +

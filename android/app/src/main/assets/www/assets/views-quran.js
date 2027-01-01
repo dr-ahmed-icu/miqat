@@ -24,6 +24,19 @@
       Q = d;
       pageKeys = d.pages.map(function (p) { return p[0] * 1000 + p[1]; });
       d.surahs.forEach(function (s) { s._norm = null; });
+      window.MiqatQuran = {
+        pageInfo: function (p) {
+          var pg = Math.min(Math.max(1, p), Q.pages.length);
+          var v = versesOnPage(pg)[0];
+          return { surah: Q.surahs[v.s - 1].name, s: v.s, a: v.a, juz: juzOfPage(pg) };
+        },
+        openPage: function (p) {
+          qs.mode = 'reader';
+          qs.page = Math.min(Math.max(1, p), Q.pages.length);
+          A.state.lastPage = qs.page; A.save();
+          A.go('quran');
+        }
+      };
       return Q;
     });
     return loading;
@@ -72,7 +85,9 @@
   /* ---------------- list ---------------- */
   function listView() {
     var box = el('div');
+    qs.tab = A.state.quranTab || 'surah';
     box.innerHTML =
+      (window.MiqatWard ? window.MiqatWard.strip() : '') +
       '<div class="search-bar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>' +
       '<input id="q-search" placeholder="دوّر في المصحف أو باسم السورة" value="' + esc(qs.q) + '"></div>' +
       '<div class="segmented">' +
@@ -176,8 +191,8 @@
       });
     });
     document.body.classList.remove('reader');
-    qs.tab = A.state.quranTab || 'surah';
     renderBody();
+    if (window.MiqatWard) window.MiqatWard.bindStrip(box);
     A.setChrome(true);
     A.views._tick = null;
     return box;
@@ -224,6 +239,7 @@
     var p = qs.page;
     var page = el('div', 'mushaf-page');
     page.innerHTML = pageHtml(p);
+    if (window.MiqatWard) window.MiqatWard.markPage(p);
     box.appendChild(page);
     A.setChrome(false);
     document.body.classList.add('reader');
@@ -268,6 +284,7 @@
       var np = qs.page + dir;
       if (np < 1 || np > Q.pages.length) { A.toast(dir > 0 ? 'آخر صفحة' : 'أول صفحة'); return; }
       qs.page = np; A.state.lastPage = np; A.save();
+      if (window.MiqatWard) window.MiqatWard.markPage(np);
       var html = pageHtml(np);
       page.innerHTML = html;
       page.classList.remove('turn-next', 'turn-prev');
@@ -283,6 +300,7 @@
       if (e.key === 'ArrowLeft') turn(1);
       if (e.key === 'ArrowRight') turn(-1);
     }
+    if (A.views._keyCleanup) { A.views._keyCleanup(); A.views._keyCleanup = null; }
     document.addEventListener('keydown', key);
     A.views._keyCleanup = function () { document.removeEventListener('keydown', key); };
 

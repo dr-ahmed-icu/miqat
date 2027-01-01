@@ -176,6 +176,8 @@
       '<div class="row"><div class="row-main"><div class="row-name">الثلث الأخير</div><div class="row-note">وقت الدعاء قبل الفجر</div></div><div class="row-time">' + A.fmtTime(arc.times.lastThird.date, tz) + '</div></div>' +
       '</div></div>' +
 
+      (window.MiqatWard ? window.MiqatWard.card() : '') +
+
       '<div class="card"><div class="hint">المواقيت محسوبة فلكيًا على إحداثيات ' + esc(city.name) +
       ' بطريقة ' + esc(window.MiqatPrayer.METHODS[A.state.method].name) +
       '، مش من الجدول الرسمي، فممكن تفرق عن الجامع دقيقة أو دقيقتين.</div></div>';
@@ -192,6 +194,7 @@
     box.querySelector('#chip-city').addEventListener('click', function () { A.go('settings'); });
     box.querySelector('[data-goto]').addEventListener('click', function () { A.go('times'); });
     bindToggles(box);
+    if (window.MiqatWard) window.MiqatWard.bindHome(box);
     return box;
   };
 

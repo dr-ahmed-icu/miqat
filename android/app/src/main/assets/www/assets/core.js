@@ -62,7 +62,8 @@
     city: CITIES[0], gps: false, method: 'egypt',
     toggles: { fajr: true, sunrise: false, dhuhr: true, asr: true, maghrib: true, isha: true },
     notify: false, hijriAdjust: 0,
-    bookmarks: [], lastPage: 1, quranTab: 'surah'
+    bookmarks: [], lastPage: 1, quranTab: 'surah',
+    ward: { on: false, start: null, perDay: 20, cursor: 1, today: null, todayPages: [] }
   };
 
   var state = load();
